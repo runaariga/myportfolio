@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Your Name — Designer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black: #111111;
+      --white: #f8f7f4;
+      --gray: #888;
+      --accent: #c8b89a;
+      --gap: 3px;
+      --cols: 3;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--white);
+      color: var(--black);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      font-size: 13px;
+      letter-spacing: 0.02em;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 28px;
+      background: var(--white);
+      border-bottom: 1px solid rgba(0,0,0,0.08);
+    }
+
+    .nav-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 22px;
+      letter-spacing: 0.12em;
+      color: var(--black);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--black);
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--gray); }
+
+    /* ── GRID ── */
+    main {
+      padding-top: 61px; /* nav height */
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(var(--cols), 1fr);
+      gap: var(--gap);
+    }
+
+    /* ── PROJECT CARD ── */
+    .card {
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      aspect-ratio: 1 / 1;
+      background: #e0ddd8;
+    }
+
+    .card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.55s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+                  filter 0.4s ease;
+      filter: brightness(1);
+    }
+
+    .card:hover img {
+      transform: scale(1.04);
+      filter: brightness(0.45);
+    }
+
+    .card-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      pointer-events: none;
+      text-align: center;
+      padding: 20px;
+    }
+
+    .card:hover .card-overlay { opacity: 1; }
+
+    .card-label {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.22em;
+      color: var(--accent);
+      margin-bottom: 8px;
+      text-transform: uppercase;
+    }
+
+    .card-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(22px, 3.5vw, 36px);
+      letter-spacing: 0.08em;
+      color: var(--white);
+      line-height: 1.05;
+      margin-bottom: 6px;
+    }
+
+    .card-sub {
+      font-size: 11px;
+      color: rgba(248,247,244,0.65);
+      letter-spacing: 0.06em;
+      font-style: italic;
+    }
+
+    /* placeholder cards — tinted blocks when no image */
+    .card.placeholder {
+      background: linear-gradient(135deg, #d5d2cd 0%, #c8c4be 100%);
+    }
+
+    /* ── ABOUT ── */
+    #about {
+      padding: 80px 28px 60px;
+      max-width: 680px;
+    }
+
+    #about h2 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(36px, 6vw, 64px);
+      letter-spacing: 0.06em;
+      line-height: 1;
+      margin-bottom: 20px;
+    }
+
+    #about p {
+      color: #444;
+      line-height: 1.8;
+      margin-bottom: 14px;
+      font-size: 14px;
+    }
+
+    #about a {
+      color: var(--black);
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      font-size: 11px;
+      border-bottom: 1px solid var(--black);
+      text-decoration: none;
+      transition: color 0.2s, border-color 0.2s;
+    }
+    #about a:hover { color: var(--gray); border-color: var(--gray); }
+
+    /* ── FOOTER ── */
+    footer {
+      padding: 28px;
+      border-top: 1px solid rgba(0,0,0,0.08);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--gray);
+      letter-spacing: 0.08em;
+    }
+
+    footer a {
+      color: var(--gray);
+      text-decoration: none;
+      margin-left: 20px;
+      transition: color 0.2s;
+    }
+    footer a:hover { color: var(--black); }
+
+    /* ── LIGHTBOX ── */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(17,17,17,0.96);
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      padding: 40px 20px 20px;
+    }
+    .lightbox.open { display: flex; }
+
+    .lightbox-close {
+      position: absolute;
+      top: 20px; right: 28px;
+      font-size: 28px;
+      color: var(--white);
+      cursor: pointer;
+      background: none;
+      border: none;
+      line-height: 1;
+      opacity: 0.7;
+      transition: opacity 0.2s;
+    }
+    .lightbox-close:hover { opacity: 1; }
+
+    .lightbox-img {
+      max-width: 90vw;
+      max-height: 78vh;
+      object-fit: contain;
+      border-radius: 2px;
+    }
+
+    .lightbox-meta {
+      margin-top: 20px;
+      text-align: center;
+    }
+
+    .lightbox-meta h3 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 28px;
+      letter-spacing: 0.1em;
+      color: var(--white);
+      margin-bottom: 4px;
+    }
+
+    .lightbox-meta p {
+      color: rgba(248,247,244,0.5);
+      font-size: 12px;
+      letter-spacing: 0.06em;
+      font-style: italic;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      :root { --cols: 2; }
+    }
+    @media (max-width: 540px) {
+      :root { --cols: 1; }
+      .nav-links { gap: 18px; }
+      .nav-logo { font-size: 18px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a class="nav-logo" href="#">Your Name</a>
+    <ul class="nav-links">
+      <li><a href="#">Work</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="mailto:you@email.com">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- GRID -->
+  <main>
+    <div class="grid" id="grid">
+
+      <!--
+        HOW TO ADD YOUR PROJECTS:
+        Replace the src="" with your image path (e.g. src="images/project1.jpg")
+        Update data-title and data-sub with your project info.
+        To add more cards, copy a <div class="card"> block and paste it below.
+        Upload your images to the same GitHub repo in an /images folder.
+      -->
+
+      <div class="card" data-title="Project One" data-sub="Brand Identity">
+        <img src="" alt="Project One" onerror="this.style.display='none'" />
+        <div class="card-overlay">
+          <div class="card-label">— view —</div>
+          <div class="card-title">Project One</div>
+          <div class="card-sub">Brand Identity</div>
+        </div>
+      </div>
+
+      <div class="card" data-title="Project Two" data-sub="Photography">
+        <img src="" alt="Project Two" onerror="this.style.display='none'" />
+        <div class="card-overlay">
+          <div class="card-label">— view —</div>
+          <div class="card-title">Project Two</div>
+          <div class="card-sub">Photography</div>
+        </div>
+      </div>
+
+      <div class="card" data-title="Project Three" data-sub="Packaging Design">
+        <img src="" alt="Project Three" onerror="this.style.display='none'" />
+        <div class="card-overlay">
+          <div class="card-label">— view —</div>
+          <div class="card-title">Project Three</div>
+          <div class="card-sub">Packaging Design</div>
+        </div>
+      </div>
+
+      <div class="card" data-title="Project Four" data-sub="Logo & Identity">
+        <img src="" alt="Project Four" onerror="this.style.display='none'" />
+        <div class="card-overlay">
+          <div class="card-label">— view —</div>
+          <div class="card-title">Project Four</div>
+          <div class="card-sub">Logo & Identity</div>
+        </div>
+      </div>
+
+      <div class="card" data-title="Project Five" data-sub="Marketing Design">
+        <img src="" alt="Project Five" onerror="this.style.display='none'" />
+        <div class="card-overlay">
+          <div class="card-label">— view —</div>
+          <div class="card-title">Project Five</div>
+          <div class="card-sub">Marketing Design</div>
+        </div>
+      </div>
+
+      <div class="card" data-title="Project Six" data-sub="Editorial">
+        <img src="" alt="Project Six" onerror="this.style.display='none'" />
+        <div class="card-overlay">
+          <div class="card-label">— view —</div>
+          <div class="card-title">Project Six</div>
+          <div class="card-sub">Editorial</div>
+        </div>
+      </div>
+
+      <div class="card" data-title="Project Seven" data-sub="Campaign Design">
+        <img src="" alt="Project Seven" onerror="this.style.display='none'" />
+        <div class="card-overlay">
+          <div class="card-label">— view —</div>
+          <div class="card-title">Project Seven</div>
+          <div class="card-sub">Campaign Design</div>
+        </div>
+      </div>
+
+      <div class="card" data-title="Project Eight" data-sub="Brand Collateral">
+        <img src="" alt="Project Eight" onerror="this.style.display='none'" />
+        <div class="card-overlay">
+          <div class="card-label">— view —</div>
+          <div class="card-title">Project Eight</div>
+          <div class="card-sub">Brand Collateral</div>
+        </div>
+      </div>
+
+      <div class="card" data-title="Project Nine" data-sub="Typography">
+        <img src="" alt="Project Nine" onerror="this.style.display='none'" />
+        <div class="card-overlay">
+          <div class="card-label">— view —</div>
+          <div class="card-title">Project Nine</div>
+          <div class="card-sub">Typography</div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <h2>About</h2>
+    <p>
+      Hi, I'm [Your Name] — a graphic designer and photographer based in [Your City].
+      I specialize in brand identity, visual storytelling, and [your specialty].
+    </p>
+    <p>
+      My work spans [industries/clients you've worked with].
+      I'm currently [available for freelance / open to opportunities / working at X].
+    </p>
+    <p style="margin-top: 28px;">
+      <a href="mailto:you@email.com">Get in touch →</a>
+    </p>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <span>© 2026 Your Name</span>
+    <div>
+      <a href="https://linkedin.com/in/yourhandle" target="_blank">LinkedIn</a>
+      <a href="mailto:you@email.com">Email</a>
+    </div>
+  </footer>
+
+  <!-- LIGHTBOX -->
+  <div class="lightbox" id="lightbox">
+    <button class="lightbox-close" id="lb-close">✕</button>
+    <img class="lightbox-img" id="lb-img" src="" alt="" />
+    <div class="lightbox-meta">
+      <h3 id="lb-title"></h3>
+      <p id="lb-sub"></p>
+    </div>
+  </div>
+
+  <script>
+    // Lightbox logic
+    const lightbox = document.getElementById('lightbox');
+    const lbImg    = document.getElementById('lb-img');
+    const lbTitle  = document.getElementById('lb-title');
+    const lbSub    = document.getElementById('lb-sub');
+    const lbClose  = document.getElementById('lb-close');
+
+    document.querySelectorAll('.card').forEach(card => {
+      card.addEventListener('click', () => {
+        const img = card.querySelector('img');
+        if (!img || !img.src || img.style.display === 'none') return;
+        lbImg.src      = img.src;
+        lbTitle.textContent = card.dataset.title || '';
+        lbSub.textContent   = card.dataset.sub   || '';
+        lightbox.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      });
+    });
+
+    lbClose.addEventListener('click', closeLightbox);
+    lightbox.addEventListener('click', e => {
+      if (e.target === lightbox) closeLightbox();
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeLightbox();
+    });
+
+    function closeLightbox() {
+      lightbox.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+  </script>
+
+</body>
+</html>
